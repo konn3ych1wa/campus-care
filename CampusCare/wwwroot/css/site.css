@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* CampusCare landing page */
+html { font-size: 16px; }
+body { margin: 0; min-height: 100vh; }
+.landing-page-body { margin: 0; }
+.campus-landing { min-height: 100vh; display: flex; flex-direction: column; background: #173323; }
+.landing-nav { min-height: 100px; width: 100%; display: flex; align-items: center; gap: 26px; padding: 10px 30px; background: #fff; box-sizing: border-box; }
+.landing-brand { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; }
+.landing-brand img { width: 86px; height: 86px; object-fit: contain; }
+.landing-links { display: flex; align-items: center; gap: 26px; }
+.landing-link { min-width: 110px; padding: 8px 20px; border-radius: 28px; color: #454545; text-decoration: none; text-align: center; font-size: 18px; font-weight: 650; transition: background-color .2s ease, color .2s ease; }
+.landing-link:hover, .landing-link:focus-visible { color: #8f0000; background: #f7eaea; }
+.landing-link.active { color: #fff; background: #970000; }
+.landing-hero {
+    position: relative;
+    flex: 1;
+    min-height: 620px;
+    display: grid;
+    place-items: center;
+    padding: 55px 24px;
+    overflow: hidden;
+    background: #173323;
+}
+
+/* Background Slideshow */
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+    .hero-slide.active {
+        opacity: 1;
+    }
+
+/* Dark overlay */
+.landing-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.48);
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 620px);
+    margin-top: -20px;
+    text-align: center;
+    color: #fff;
+}
+.hero-content h1 { margin: 0; font-size: clamp(42px, 5vw, 62px); line-height: 1.08; font-weight: 750; letter-spacing: -.8px; }
+.hero-tagline { margin: 8px 0 88px; font-size: 19px; }
+.hero-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.hero-button { display: inline-flex; min-width: 200px; min-height: 52px; align-items: center; justify-content: center; padding: 12px 25px; border-radius: 32px; background: #970000; color: #fff; text-decoration: none; font-size: 18px; font-weight: 700; transition: background-color .2s ease, transform .2s ease; }
+.hero-button:hover, .hero-button:focus-visible { color: #fff; background: #720000; transform: translateY(-2px); }
+@media (max-width: 640px) {
+  .landing-nav { min-height: 82px; gap: 12px; padding: 8px 14px; }
+  .landing-brand img { width: 64px; height: 64px; }
+  .landing-links { flex: 1; justify-content: space-around; gap: 3px; }
+  .landing-link { min-width: 0; padding: 8px 10px; font-size: 14px; }
+  .landing-hero { min-height: calc(100vh - 82px); padding: 40px 18px; }
+  .hero-tagline { margin-bottom: 64px; }
+  .hero-button { min-width: 190px; font-size: 16px; }
+}
