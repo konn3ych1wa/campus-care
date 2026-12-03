@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Submit a Report";
+    ViewData["LandingPage"] = true;
+    ViewData["HideNavLinks"] = true;
+}
+
+<div class="report-page">
+
+    <!-- Shared Navigation Bar (logo only) -->
+    @await Html.PartialAsync("_LandingNavbar", "Report")
+
+    <!-- PLACEHOLDER: the reporting form will go here -->
+    <main class="verify-content">
+
+        <h1 class="verify-title">Submit a Report</h1>
+
+        <p class="verify-subtitle">
+            Verified as <strong>@ViewBag.Email</strong>.<br />
+            The reporting form will go here.
+        </p>
+
+    </main>
+
+</div>
