@@ -4,22 +4,16 @@
 }
 
 <div class="campus-landing">
-    <header class="landing-nav">
-        <a class="landing-brand" asp-controller="Home" asp-action="Index" aria-label="CampusCare home">
-            <img src="~/images/pup-logo-placeholder.png" alt="PUP logo placeholder" />
-        </a>
-        <nav class="landing-links" aria-label="Main navigation">
-            <a class="landing-link active" asp-controller="Home" asp-action="Index">Home</a>
-            <a class="landing-link" asp-controller="About" asp-action="Index">About</a>
-            <a class="landing-link" asp-controller="Suggestions" asp-action="Index">Suggestions</a>
-        </nav>
-    </header>
 
-    
+    <!-- Shared Navigation Bar -->
+    @await Html.PartialAsync("_LandingNavbar", "Home")
+
+    <!-- Landing Hero -->
     <section class="landing-hero">
 
         <!-- Background Slideshow -->
         <div class="hero-slideshow">
+
             <div class="hero-slide active"
                  style="background-image: url('/images/campus1.jpg');">
             </div>
@@ -39,10 +33,12 @@
             <div class="hero-slide"
                  style="background-image: url('/images/campus5.jpg');">
             </div>
+
         </div>
 
-        <!-- Dark Overlay and Hero Content -->
+        <!-- Hero Content -->
         <div class="hero-content">
+
             <h1>CampusCare</h1>
 
             <p class="hero-tagline">
@@ -50,6 +46,7 @@
             </p>
 
             <div class="hero-actions">
+
                 <a asp-controller="Reports"
                    asp-action="Create"
                    class="hero-button">
@@ -61,8 +58,18 @@
                    class="hero-button">
                     Administrator Access
                 </a>
+
             </div>
+
         </div>
+
+        <!-- Contact Message -->
+        <p class="contact-note home-contact">
+            If you have any suggestions, kindly contact
+            <a href="mailto:campuscare@gmail.com">
+                campuscare@gmail.com
+            </a>
+        </p>
 
     </section>
 

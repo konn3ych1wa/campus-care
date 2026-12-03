@@ -1,0 +1,30 @@
+﻿@model string
+
+<header class="landing-nav">
+
+    <a class="landing-brand"
+       asp-controller="Home"
+       asp-action="Index"
+       aria-label="CampusCare Home">
+
+        <img src="~/images/pup-logo-placeholder.png"
+             alt="PUP Logo" />
+    </a>
+
+    <nav class="landing-links" aria-label="Main navigation">
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="landing-link @(Model == "Home" ? "active" : "")">
+            Home
+        </a>
+
+        <a asp-controller="About"
+           asp-action="Index"
+           class="landing-link @(Model == "About" ? "active" : "")">
+            About
+        </a>
+
+    </nav>
+
+</header>

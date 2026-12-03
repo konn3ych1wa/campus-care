@@ -1,7 +1,69 @@
-@{ ViewData["Title"] = "About CampusCare"; }
-<div class="mx-auto" style="max-width: 850px;">
-    <h1 class="mb-3">About CampusCare</h1>
-    <p class="lead">A platform that helps the campus community raise concerns and contribute to a safer, more accessible university.</p>
-    <p>CampusCare is designed to make it easier to report campus concerns, share useful information, and help the appropriate campus offices respond.</p>
-    <a asp-controller="Home" asp-action="Index" class="btn btn-danger">Back to Home</a>
+@{
+    ViewData["Title"] = "About CampusCare";
+    ViewData["LandingPage"] = true;
+}
+
+<div class="about-page">
+
+    <!-- Shared Navigation Bar -->
+    @await Html.PartialAsync("_LandingNavbar", "About")
+
+    <!-- About Content -->
+    <main class="about-content">
+
+        <div class="about-layout">
+
+            <!-- Image Placeholders -->
+            <div class="about-visuals">
+
+                <div class="about-placeholder"></div>
+
+                <div class="about-placeholder middle"></div>
+
+                <div class="about-placeholder"></div>
+
+            </div>
+
+            <!-- Text Content -->
+            <div class="about-text">
+
+                <section>
+                    <h2>About</h2>
+
+                    <p>
+                        CampusCare is a campus concern reporting and referral-tracking web application designed to help PUP Manila students report facility 
+                        and maintenance issues within the campus. It allows students to submit concerns, attach photo evidence, identify issue locations, 
+                        and track their reports through a unique report ID.
+
+                        Through CampusCare, authorized Student Council reviewers can review submitted concerns and refer them to the appropriate university 
+                        offices, promoting better communication, documentation, and accountability within the PUP community.
+
+                    </p>
+                </section>
+
+                <section>
+                    <h2>How it works</h2>
+
+                    <p>
+                        Students can submit reports about campus concerns.
+                        Authorized administrators review these reports
+                        and refer them to the appropriate campus offices
+                        for proper action.
+                    </p>
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Contact Message -->
+    <p class="contact-note about-contact">
+        If you have any suggestions, kindly contact
+        <a href="mailto:campuscare@gmail.com">
+            campuscare@gmail.com
+        </a>
+    </p>
+
 </div>

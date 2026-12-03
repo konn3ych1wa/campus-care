@@ -1,53 +1,146 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-body {
-    font-family: 'Inter', sans-serif;
-}
+
+/* ========================================
+   1. GENERAL STYLES
+======================================== */
 
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+
+/* ========================================
+   2. SHARED NAVIGATION BAR
+======================================== */
+
+.landing-nav {
+    position: relative;
+    z-index: 10;
+    min-height: 80px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding: 5px 30px;
+    background: #fff;
+    box-sizing: border-box;
+    border-bottom: 1px solid #c9c9c9;
+    flex-shrink: 0;
 }
 
-/* CampusCare landing page */
-html { font-size: 16px; }
-body { margin: 0; min-height: 100vh; }
-.landing-page-body { margin: 0; }
-.campus-landing { min-height: 100vh; display: flex; flex-direction: column; background: #173323; }
-.landing-nav { min-height: 100px; width: 100%; display: flex; align-items: center; gap: 26px; padding: 10px 30px; background: #fff; box-sizing: border-box; }
-.landing-brand { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; }
-.landing-brand img { width: 86px; height: 86px; object-fit: contain; }
-.landing-links { display: flex; align-items: center; gap: 26px; }
-.landing-link { min-width: 110px; padding: 8px 20px; border-radius: 28px; color: #454545; text-decoration: none; text-align: center; font-size: 18px; font-weight: 650; transition: background-color .2s ease, color .2s ease; }
-.landing-link:hover, .landing-link:focus-visible { color: #8f0000; background: #f7eaea; }
-.landing-link.active { color: #fff; background: #970000; }
+/* Logo */
+.landing-brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+}
+
+    .landing-brand img {
+        width: 70px;
+        height: 70px;
+        object-fit: contain;
+    }
+
+/* Navigation Links Container */
+.landing-links {
+    display: flex;
+    align-items: stretch;
+    align-self: stretch;
+    gap: 26px;
+}
+
+/* Individual Navigation Links */
+.landing-link {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 20px;
+    color: #454545;
+    text-decoration: none;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 650;
+    transition: color .2s ease;
+}
+
+    /* Hover Effect */
+    .landing-link:hover,
+    .landing-link:focus-visible {
+        color: #8f0000;
+    }
+
+    /* Active Page Text */
+    .landing-link.active {
+        color: #fff;
+        background: transparent;
+    }
+
+        /* Smaller Rounded Red Background */
+        .landing-link.active::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 42px;
+            transform: translateY(-50%);
+            border-radius: 28px;
+            background: #970000;
+        }
+
+        /* Red Underline */
+        .landing-link.active::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #970000;
+        }
+
+
+/* ========================================
+   3. LANDING PAGE
+======================================== */
+
+.campus-landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #173323;
+}
+
+/* Hero Section */
 .landing-hero {
     position: relative;
     flex: 1;
@@ -80,7 +173,7 @@ body { margin: 0; min-height: 100vh; }
         opacity: 1;
     }
 
-/* Dark overlay */
+/* Dark Overlay */
 .landing-hero::after {
     content: "";
     position: absolute;
@@ -88,6 +181,8 @@ body { margin: 0; min-height: 100vh; }
     z-index: 1;
     background: rgba(0, 0, 0, 0.48);
 }
+
+/* Hero Content */
 .hero-content {
     position: relative;
     z-index: 2;
@@ -96,17 +191,250 @@ body { margin: 0; min-height: 100vh; }
     text-align: center;
     color: #fff;
 }
-.hero-content h1 { margin: 0; font-size: clamp(42px, 5vw, 62px); line-height: 1.08; font-weight: 750; letter-spacing: -.8px; }
-.hero-tagline { margin: 8px 0 88px; font-size: 19px; }
-.hero-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.hero-button { display: inline-flex; min-width: 200px; min-height: 52px; align-items: center; justify-content: center; padding: 12px 25px; border-radius: 32px; background: #970000; color: #fff; text-decoration: none; font-size: 18px; font-weight: 700; transition: background-color .2s ease, transform .2s ease; }
-.hero-button:hover, .hero-button:focus-visible { color: #fff; background: #720000; transform: translateY(-2px); }
+
+    .hero-content h1 {
+        margin: 0;
+        font-size: clamp(42px, 5vw, 62px);
+        line-height: 1.08;
+        font-weight: 750;
+        letter-spacing: -.8px;
+    }
+
+/* Tagline */
+.hero-tagline {
+    margin: 8px 0 88px;
+    font-size: 19px;
+}
+
+/* Hero Buttons */
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.hero-button {
+    display: inline-flex;
+    min-width: 200px;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border-radius: 32px;
+    background: #970000;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+    .hero-button:hover,
+    .hero-button:focus-visible {
+        color: #fff;
+        background: #720000;
+        transform: translateY(-2px);
+    }
+
+
+/* ========================================
+   4. ABOUT PAGE
+======================================== */
+
+.about-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #111;
+}
+
+/* Main Content */
+.about-content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 5%;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+/* Two-column Layout */
+.about-layout {
+    width: 100%;
+    max-width: 1250px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+/* Image Placeholders */
+.about-visuals {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.about-placeholder {
+    width: 30%;
+    height: 270px;
+    background: #d9d9d9;
+    border-radius: 22px;
+}
+
+    .about-placeholder.middle {
+        width: 35%;
+        height: 340px;
+    }
+
+/* About Text */
+.about-text {
+    text-align: center;
+}
+
+    .about-text section {
+        margin-bottom: 24px;
+    }
+
+    .about-text h2 {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+
+    .about-text p {
+        font-size: 15px;
+        line-height: 1.4;
+        margin: 0;
+        max-width: 500px;
+    }
+
+
+/* ========================================
+   5. CONTACT MESSAGE
+======================================== */
+
+.contact-note {
+    font-size: 11px;
+    text-align: center;
+    margin: 0;
+}
+
+    .contact-note a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+        .contact-note a:hover {
+            text-decoration: underline;
+        }
+
+/* Home Page Contact Message */
+.home-contact {
+    position: absolute;
+    z-index: 2;
+    bottom: 18px;
+    left: 0;
+    width: 100%;
+    color: #fff;
+}
+
+/* About Page Contact Message */
+.about-contact {
+    padding: 12px 10px 18px;
+    color: #777;
+}
+
+
+/* ========================================
+   6. TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* About Page */
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-placeholder {
+        height: 200px;
+    }
+
+        .about-placeholder.middle {
+            height: 260px;
+        }
+
+    .about-text h2 {
+        font-size: 23px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+    }
+}
+
+
+/* ========================================
+   7. MOBILE RESPONSIVE DESIGN
+======================================== */
+
 @media (max-width: 640px) {
-  .landing-nav { min-height: 82px; gap: 12px; padding: 8px 14px; }
-  .landing-brand img { width: 64px; height: 64px; }
-  .landing-links { flex: 1; justify-content: space-around; gap: 3px; }
-  .landing-link { min-width: 0; padding: 8px 10px; font-size: 14px; }
-  .landing-hero { min-height: calc(100vh - 82px); padding: 40px 18px; }
-  .hero-tagline { margin-bottom: 64px; }
-  .hero-button { min-width: 190px; font-size: 16px; }
+
+    /* Navigation Bar */
+    .landing-nav {
+        min-height: 72px;
+        gap: 12px;
+        padding: 5px 14px;
+    }
+
+    .landing-brand img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .landing-links {
+        flex: 1;
+        justify-content: space-around;
+        gap: 5px;
+    }
+
+    .landing-link {
+        min-width: 0;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+
+    /* Landing Page */
+    .landing-hero {
+        min-height: calc(100vh - 72px);
+        padding: 40px 18px;
+    }
+
+    .hero-tagline {
+        margin-bottom: 64px;
+    }
+
+    .hero-button {
+        min-width: 190px;
+        font-size: 16px;
+    }
+
+    /* Contact Message */
+    .home-contact {
+        font-size: 10px;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    /* About Page */
+    .about-content {
+        padding: 35px 6%;
+    }
 }
