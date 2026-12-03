@@ -11,20 +11,24 @@
              alt="PUP Logo" />
     </a>
 
-    <nav class="landing-links" aria-label="Main navigation">
+    @* Pages can hide Home/About by setting ViewData["HideNavLinks"] = true *@
+    @if (ViewData["HideNavLinks"] as bool? != true)
+    {
+        <nav class="landing-links" aria-label="Main navigation">
 
-        <a asp-controller="Home"
-           asp-action="Index"
-           class="landing-link @(Model == "Home" ? "active" : "")">
-            Home
-        </a>
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="landing-link @(Model == "Home" ? "active" : "")">
+                Home
+            </a>
 
-        <a asp-controller="About"
-           asp-action="Index"
-           class="landing-link @(Model == "About" ? "active" : "")">
-            About
-        </a>
+            <a asp-controller="About"
+               asp-action="Index"
+               class="landing-link @(Model == "About" ? "active" : "")">
+                About
+            </a>
 
-    </nav>
+        </nav>
+    }
 
 </header>
